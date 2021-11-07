@@ -2,7 +2,7 @@
 -e .
 
 # external requirements
-click
+click~=8.0.3
 Sphinx
 coverage
 awscli
@@ -14,3 +14,6 @@ scikit-learn
 
 
 #conda install pytorch torchvision torchaudio cudatoolkit=11.3 -c pytorch
+setuptools~=57.0.0
+dash~=2.0.0
+palettable~=3.3.0
