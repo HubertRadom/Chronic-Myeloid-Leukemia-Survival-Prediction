@@ -4,6 +4,8 @@ from dash.dependencies import Input, Output
 from dashboard.apps.about_app import About
 from dashboard.apps.time_series_app import TimeSeriesApp
 from dashboard.apps.patient_app import Homepage
+from dashboard.apps.patients_app import PatientsPage
+from dashboard.apps.labels_app import LabelsPage
 from dashboard.app import app
 from dashboard.layouts.navbar import Navbar
 
@@ -28,6 +30,10 @@ def display_page(pathname):
         return About()
     elif pathname == "/patient":
         return Homepage()
+    elif pathname == "/patients":
+        return PatientsPage()
+    elif pathname == "/labels":
+        return LabelsPage()
     else:
         return Homepage()
 

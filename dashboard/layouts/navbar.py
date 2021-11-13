@@ -1,12 +1,4 @@
 import dash_bootstrap_components as dbc
-from dash import html
-
-# todo change to dcc.Dropdown adding real patients
-drop_down = dbc.Select(
-    id="current-patient",
-    options=[{'label': "Patient " + str(x), "value": x} for x in range(5)],
-    value=1
-)
 
 
 def Navbar():
@@ -19,8 +11,9 @@ def Navbar():
                 dbc.Collapse(
                     [
                         dbc.Nav(
-                            [drop_down,
-                             dbc.NavItem(dbc.NavLink("Patient", href="/home")),
+                            [dbc.NavItem(dbc.NavLink("Patient", href="/home")),
+                             dbc.NavItem(dbc.NavLink("Patients", href="/patients")),
+                             dbc.NavItem(dbc.NavLink("Labels", href="/labels")),
                              dbc.NavItem(dbc.NavLink("Time series", href="/time-series")),
                              dbc.NavItem(dbc.NavLink("About", href="/about"))],
                             className="ml-auto", navbar=True

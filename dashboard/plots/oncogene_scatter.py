@@ -1,12 +1,11 @@
 import plotly.graph_objects as go
 
-from dashboard.DataLoader import get_data_for_scatter_plot
+from dashboard.DataLoader import get_days_levels_single_patient
 
 
 def oncogene_scatter_plot(patient_id):
-    days, levels = get_data_for_scatter_plot(patient_id)
+    days, levels = get_days_levels_single_patient(patient_id)
     fig = go.Figure(data=go.Scatter(x=days, y=levels))
-    # fig.show()
     return fig
 
 
