@@ -18,3 +18,4 @@ setuptools~=57.0.0
 dash~=2.0.0
 palettable~=3.3.0
 gunicorn
+dash_bootstrap_components
