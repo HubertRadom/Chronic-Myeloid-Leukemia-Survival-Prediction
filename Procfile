@@ -1,1 +1,1 @@
-web: gunicorn index:server
+web: gunicorn --chdir ./dashboard index:server
