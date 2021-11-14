@@ -37,6 +37,8 @@ def display_page(pathname):
     else:
         return Homepage()
 
+
+#DO NOT REMOVE HERKOU NEEDS THIS
 server = app.server
 
 if __name__ == '__main__':
