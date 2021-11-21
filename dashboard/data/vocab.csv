@@ -1,0 +1,43 @@
+Nazwa kolumny w arkuszu,Opis,Zakres wartości prawidłowych,Notatka
+Plt [10^9/L],Płytki krwi (PLT),140-400 k/mm^3,
+Śledziona,Powiększenie śledziony,0,0 brak powiększenia
+Baso,Bazocyty,0-1% WBC,Wyrażane w procentach w ilości leukocytów
+Eo,Eozynocyty,2-4 % WBC,Wyrażane w procentach w ilości leukocytów
+Blast,??,,
+WBC,Leukocyty,4.0-10.0 tys./mm3,
+FAG,fosfataza alkaliczna granulocytów (FAG),??,
+Ph diag,Chromosom filadelfia,??,f na końcu wartości oznacza metodę pomiaru
+IM od,Pierwsza data podania imatynidu,N/A,
+switch,Czy zmieniono lecznie,0,"0 - nie zmieniono, czyli lek dał rezultaty"
+transkrypt,??,,
+BCR-ABL 3mc,??,,
+TOX HEM,Toksyczność hematologiczna,Brak,Objawy hematologiczne
+TOX NIE,Toksyczność niehematologiczna,Brak,Objawy niehamotlogiczne
+TOX komenatrz,Inne objawy,,Inne informacje na temat objawów
+HU,Podanie Hydroksykarbamid,,"0 - nie podano, 1 - podano"
+sokal,Sokal score,,Metoda oceny ryzyka (policzone według wzoru)
+hasford,Hasford score,,Metoda oceny ryzyka (policzone według wzoru)
+eutos,Eutos score,,Metoda oceny ryzyka (policzone według wzoru)
+Rozpoznanie faza,Faza w której rozpoznano nowotwór,,"I, II lub III"
+BMT,Transplatacja szpiku,,"0 - nie, 1 - tak"
+nadaje sie,Czy nadaje się do leczenia,,"0 - nie, 1 - tak"
+IM od,Data rozpoczęcia terapi imatynidem,,
+Próbka diag,Data wykonania pierwszej morfologii,,Czy w tym samym dniu dokonano pierwszego pomiaru ekspresji onkogenu?
+IM/diag,??,,To samo co IM od?
+DIAG,Poziom ekspresji onkogogenu przed rozpoczęciem leczenia,0,
+dni,Czas do drugiego badania,,
+3mcv,"Poziom ekspresji onkogogenu po ""dni"" ",,
+niepowodzenie,Czy terapia się powiodła,,"0 - nie, 1 - tak"
+op mut,Opornoność mutacyjna,,"0 - nie, 1 - tak"
+opt,Czy odpowiedź była optymalna?,,"0 - nie, 1 - tak"
+warn,Ostrzeżenie,,"0 - nie, 1 - tak"
+MMR,Major molecular remission,≤0.1%,Spadek Ekspresji onkogonu do okroślonego pułapu
+data MMR,Data osiągnięcia MMR,,
+czas do mmr,Ilość dni do osiągnięcia MMR,,
+czas obserwacji,Ile dni obserwowano pacjenta,,
+MR4,Molecular response 4,≤0.01%,
+data MR4,Data osiągnięca MR4,,
+czas do MR4,Czas do osiągnięcia MR4,,
+MR4.5,Molecular response 4.5,≤0.0032%,
+czas do MR4.5,Czas do osiągnięcia MR4.5,,
+data MR4.5,Data osiągnięca MR4.5,,
