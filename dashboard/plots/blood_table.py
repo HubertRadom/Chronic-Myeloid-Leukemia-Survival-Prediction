@@ -17,5 +17,12 @@ def blood_table(patient_id):
         id='blood_test_table',
         columns=[{"name": i, "id": i} for i in result.columns],
         data=result.to_dict('records'),
-        row_selectable='single'
+        row_selectable='single',
+        tooltip_header= {
+                'TestName': 'Location at Bakersfield',
+                'LatestResult': 'sadsadsa',
+            }
+        ,
+    tooltip_delay=0,
+    tooltip_duration=None
     )]

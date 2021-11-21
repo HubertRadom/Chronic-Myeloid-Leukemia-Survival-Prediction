@@ -6,6 +6,8 @@ import numpy as np
 
 data_path = "../dashboard/data/fake/fake_data.json"
 blood_data_path = "../dashboard/data/fake/fake_blood.csv"
+vocab_path = "../dashboard/data/vocab.csv"
+cml_path = "../dashboard/data/cml_pseudonimizowane.csv"
 
 def get_number_of_patients():
     with open(data_path) as f:
@@ -60,5 +62,23 @@ def get_blood_test_single_patient(patient_id, test_name):
 
 def get_all_test_names():
     return  blood_data["TestName"].unique().tolist()
+
+vocab = pd.read_csv(vocab_path)
+
+def get_vocab_description(column_name):
+    return vocab[vocab['Nazwa kolumny w arkuszu'] == column_name]['Opis']
+
+def get_all_vocab_description():
+    return pd.Series(vocab['Opis'].values, index=vocab['Nazwa kolumny w arkuszu']).to_dict()
+
+cml = pd.read_csv(cml_path, sep=';')
+
+def get_cml():
+    return cml
+
+def get_patient_info(patient_id):
+    patient_info = pd.read_csv("../dashboard/data/patients/patient" + str(patient_id) + ".csv", sep=';')
+    return patient_info
+
 
 
