@@ -1,4 +1,5 @@
 import json
+import pandas as pd
 
 data_path = "../dashboard/data/fake/fake_data.json"
 blood_data_path = "../dashboard/data/fake/fake_blood.csv"
