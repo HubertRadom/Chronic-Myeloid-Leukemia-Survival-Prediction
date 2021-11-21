@@ -1,8 +1,4 @@
 import json
-from pathlib import Path
-from pprint import pprint as pp
-import pandas as pd
-import numpy as np
 
 data_path = "../dashboard/data/fake/fake_data.json"
 blood_data_path = "../dashboard/data/fake/fake_blood.csv"
@@ -21,17 +17,18 @@ def get_days_levels_single_patient(patient_id):
     levels = data["Levels"][str(patient_id)]
     return days, levels
 
-def get_days_levels_multiple_patients(patients_id):
+def get_ids_days_levels_multiple_patients(patients_id):
     with open(data_path) as f:
         data = json.load(f)
+    ids = []
     days = []
     levels = []
     for patient_id in patients_id:
         if str(patient_id) in data["Days"]:
+            ids.append(patient_id)
             days.append(data["Days"][str(patient_id)])
             levels.append(data["Levels"][str(patient_id)])
-    #print(days)
-    return days, levels
+    return ids, days, levels
 
 def get_labels():
     with open(data_path) as f:

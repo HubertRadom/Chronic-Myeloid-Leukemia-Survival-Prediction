@@ -4,7 +4,7 @@ from dash import html
 
 patients_scatter_plot_multiple = dbc.Container(dbc.Card(
     [
-        html.Center(html.H2("Oncogene levels comparison")),
+        html.Center(html.H2("Multiple patients oncogene level")),
         dbc.Row(
             dbc.Col([
                 dcc.Graph(id="oncogene_scatter_plot_multiple"),
