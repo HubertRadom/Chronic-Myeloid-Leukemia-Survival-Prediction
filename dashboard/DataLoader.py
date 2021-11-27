@@ -5,6 +5,7 @@ data_path = "../dashboard/data/fake/fake_data.json"
 blood_data_path = "../dashboard/data/fake/fake_blood.csv"
 vocab_path = "../dashboard/data/vocab.csv"
 cml_path = "../dashboard/data/cml_pseudonimizowane.csv"
+cml_excel_path = "../dashboard/data/cml_pseudonimizowane_8-11-21.xlsx"
 
 def get_number_of_patients():
     with open(data_path) as f:
@@ -70,13 +71,12 @@ def get_all_vocab_description():
     return pd.Series(vocab['Opis'].values, index=vocab['Nazwa kolumny w arkuszu']).to_dict()
 
 cml = pd.read_csv(cml_path, sep=';')
+cml_excel_patients = pd.read_excel(cml_excel_path, sheet_name="CML pseudonim")
 
 def get_cml():
-    return cml
+    return cml_excel_patients
 
 def get_patient_info(patient_id):
-    patient_info = pd.read_csv("../dashboard/data/patients/patient" + str(patient_id) + ".csv", sep=';')
+    #patient_info = pd.read_csv("../dashboard/data/patients/patient" + str(patient_id) + ".csv", sep=';')
+    patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
     return patient_info
-
-
-

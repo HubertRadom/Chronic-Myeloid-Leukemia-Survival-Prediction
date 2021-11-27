@@ -11,6 +11,7 @@ python-dotenv>=0.5.1
 pandas
 numpy
 scikit-learn
+openpyxl
 
 
 #conda install pytorch torchvision torchaudio cudatoolkit=11.3 -c pytorch
