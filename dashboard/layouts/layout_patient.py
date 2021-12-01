@@ -5,7 +5,7 @@ from dashboard.DataLoader import get_number_of_patients, get_all_test_names
 
 drop_down = dbc.Select(
     id="current-patient",
-    options=[{'label': "Patient " + str(x), "value": x} for x in range(get_number_of_patients())],
+    options=[{'label': "Patient " + str(x), "value": x} for x in range(1, get_number_of_patients()+1)],
     value=1
 )
 

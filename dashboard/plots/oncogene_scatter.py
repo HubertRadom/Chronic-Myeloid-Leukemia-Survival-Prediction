@@ -12,6 +12,7 @@ def oncogene_scatter_plot(patient_id):
         yaxis_title="Oncogene level",
         hovermode="x",
     )
+    fig.update_yaxes(type="log")
     return fig
 
 
