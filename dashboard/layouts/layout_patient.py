@@ -16,8 +16,29 @@ patient_scatter_plot = dbc.Card([
                 ])
 
 patient_labels = dbc.Card([
-dbc.Badge("4", color="info", text_color="Sokal", className="le-1 w-100")
-        ])
+
+    html.H2([
+        dbc.Badge("True Label", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "true_label")
+    ]),
+    html.H2([
+        dbc.Badge("Prediction", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "prediction_label")
+    ]),
+    html.H2([
+        dbc.Badge("Sokal", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "sokal_label")
+    ]),
+    html.H2([
+        dbc.Badge("Hasford", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "hasford_label")
+    ]),
+    html.H2([
+        dbc.Badge("Eutos", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "eutos_label")
+    ])
+
+])
 
 
 
