@@ -143,6 +143,24 @@ def get_patient_info(patient_id):
     # don't return last two columns that is oncogene level measure and date of measure
     return patient_info.iloc[:, :-2]
 
+COLUMNS_FOR_MODEL = [
+ 'Plt [10^9/L]',
+ 'Baso',
+ 'Blast',
+ 'spleen',
+ 'WBC',
+ 'Oncogene_2',
+ 'Oncogene_1',
+ 'age when diagnosed',
+ 'Ph diag']
+
+
 def load_model():
     model = load(model_path)
     return model
+
+
+def get_data_for_model(patient_id):
+    df = pd.read_csv("../dashboard/data/for_model.csv")
+    return df.loc[df['Patient'] == patient_id, COLUMNS_FOR_MODEL]
+

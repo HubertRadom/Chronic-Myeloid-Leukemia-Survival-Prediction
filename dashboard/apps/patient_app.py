@@ -37,7 +37,8 @@ def update_patient_scatter_plot(patient_id):
         dash.dependencies.Output('true_label', 'children'),
         dash.dependencies.Output('sokal_label', 'children'),
         dash.dependencies.Output('hasford_label', 'children'),
-        dash.dependencies.Output('eutos_label', 'children')
+        dash.dependencies.Output('eutos_label', 'children'),
+        dash.dependencies.Output('prediction_label', 'children')
      ],
     [dash.dependencies.Input('current-patient', 'value')])
 def update_labels(patient_id):
