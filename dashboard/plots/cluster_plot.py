@@ -41,7 +41,7 @@ def cluster_plot(how_many_clusters, which_to_show, which_to_cluster):
 
     # Some columns need data cleaning
     if 'Ph diag' in which_to_cluster: #!!! important cant clean columns that are not selected for clustering
-        print("Ph diag in")
+        # print("Ph diag in")
         selected_data_df['Ph diag'] = selected_data_df['Ph diag'].apply(clean_ph_diag)
 
     # Normalizing data
@@ -67,7 +67,8 @@ def cluster_plot(how_many_clusters, which_to_show, which_to_cluster):
         color="Cluster",
         color_discrete_sequence=["red", "green", "blue"],
         title="Clustered patients and their parameters.",
-        hover_data=data_for_chart.columns)
+        hover_data=data_for_chart.columns,
+        height=1000)
 
     return fig
 
