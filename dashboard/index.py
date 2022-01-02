@@ -4,8 +4,7 @@ from dash.dependencies import Input, Output
 from dashboard.apps.about_app import About
 from dashboard.apps.patient_app import Homepage
 from dashboard.apps.patients_app import PatientsPage
-# from dashboard.apps.labels_app import LabelsPage
-from dashboard.apps.info_app import InfoPage
+# from dashboard.apps.info_app import InfoPage
 from dashboard.apps.cluster_app import ClusterPage
 from dashboard.app import app
 from dashboard.layouts.navbar import Navbar
