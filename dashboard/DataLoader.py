@@ -34,6 +34,14 @@ def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
         patients.append(df.loc[df['Patient'] == patient_id])
     return patients
 
+def get_data_for_table(how_many_columns_to_return):
+    df = load_patients_features()
+    columns = list(df.columns)
+    return df[columns[:how_many_columns_to_return]]
+
+
+
+
 
 def get_number_of_patients():
     # fake data

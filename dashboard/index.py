@@ -32,8 +32,8 @@ def display_page(pathname):
         return PatientsPage()
     elif pathname == "/clusters":
         return ClusterPage()
-    elif pathname == "/info":
-        return InfoPage()
+    # elif pathname == "/info":
+    #     return InfoPage()
     else:
         return Homepage()
 
