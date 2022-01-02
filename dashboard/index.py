@@ -2,7 +2,6 @@ from dash import dcc
 from dash import html
 from dash.dependencies import Input, Output
 from dashboard.apps.about_app import About
-from dashboard.apps.time_series_app import TimeSeriesApp
 from dashboard.apps.patient_app import Homepage
 from dashboard.apps.patients_app import PatientsPage
 from dashboard.apps.labels_app import LabelsPage
@@ -13,7 +12,6 @@ from dashboard.layouts.navbar import Navbar
 
 
 # app = dash.Dash(__name__, external_stylesheets=[dbc.themes.UNITED, dbc.themes.BOOTSTRAP])
-# server = app.server
 # app.config.suppress_callback_exceptions = True
 
 app.layout = html.Div([
@@ -26,9 +24,7 @@ app.layout = html.Div([
 @app.callback(Output('page-content', 'children'),
               [Input('url', 'pathname')])
 def display_page(pathname):
-    if pathname == '/time-series':
-        return TimeSeriesApp()
-    elif pathname == "/about":
+    if pathname == "/about":
         return About()
     elif pathname == "/patient":
         return Homepage()

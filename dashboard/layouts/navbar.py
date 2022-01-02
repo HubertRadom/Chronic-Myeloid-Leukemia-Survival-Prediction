@@ -16,7 +16,6 @@ def Navbar():
                              dbc.NavItem(dbc.NavLink("Labels", href="/labels")),
                              dbc.NavItem(dbc.NavLink("Clusters", href="/clusters")),
                              dbc.NavItem(dbc.NavLink("Info", href="/info")),
-                             dbc.NavItem(dbc.NavLink("Time series", href="/time-series")),
                              dbc.NavItem(dbc.NavLink("About", href="/about"))],
                             className="ml-auto", navbar=True
                         )],
