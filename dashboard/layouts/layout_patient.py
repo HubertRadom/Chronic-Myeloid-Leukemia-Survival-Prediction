@@ -9,17 +9,17 @@ drop_down = dbc.Select(
     value=1
 )
 
-patient_scatter_plot = dbc.Container(dbc.Card(
-    [
-        html.Center(html.H2("One patient oncogene level")),
-        dbc.Row(
-            dbc.Col([
-                dcc.Graph(id="oncogene_scatter_plot"),
-                drop_down,
-            ], md=12)
-        )
-    ]
-))
+patient_scatter_plot = dbc.Card([
+                    html.Center(html.H2("One patient oncogene level")),
+                    dcc.Graph(id="oncogene_scatter_plot"),
+                    drop_down,
+                ])
+
+patient_labels = dbc.Card([
+dbc.Badge("4", color="info", text_color="Sokal", className="le-1 w-100")
+        ])
+
+
 
 patient_blood_table = dbc.Container(dbc.Card(
     [
