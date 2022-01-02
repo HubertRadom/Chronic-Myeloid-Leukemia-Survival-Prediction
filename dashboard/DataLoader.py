@@ -28,10 +28,16 @@ def get_number_of_categories_of_survival():
 
 
 def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
-    df = load_patients_oncogene()
+    oncogene_data = load_patients_oncogene()
+    oncogene_data["Date"] = pd.to_datetime(oncogene_data["Date"])
+    min_date = pd.DataFrame(oncogene_data.groupby("Patient")["Date"].min())
+    oncogene_days = pd.merge(oncogene_data, min_date, how='inner', on="Patient", suffixes=("", "_min"))
+    oncogene_days["Days"] = (oncogene_days["Date"] - oncogene_days["Date_min"]).dt.days
+    oncogene_days.drop(columns=["Date", "Date_min"], inplace=True)
+    oncogene_days["Oncogene"]+=0.0001
     patients = []
     for patient_id in patients_ids:
-        patients.append(df.loc[df['Patient'] == patient_id])
+        patients.append(oncogene_days.loc[oncogene_days['Patient'] == patient_id])
     return patients
 
 def get_data_for_table(how_many_columns_to_return):

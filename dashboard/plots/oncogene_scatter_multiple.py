@@ -3,12 +3,10 @@ from dashboard.DataLoader import get_oncogene_levels_of_specified_patients
 
 
 def oncogene_scatter_plot_multiple(patients_ids):
-    # df = pd.read_csv("../data/Oncogene_levels_49.csv")
     patients = get_oncogene_levels_of_specified_patients(patients_ids)
-
     fig = go.Figure()
     for patient, patient_id in zip(patients, patients_ids):
-        fig.add_scatter(x=patient["Date"], y=patient["Oncogene"], name=f"Patient {patient_id}")
+        fig.add_scatter(x=patient["Days"], y=patient["Oncogene"], name=f"Patient {patient_id}")
 
     fig.update_traces(mode="markers+lines")
     # Add very cool range slider
@@ -17,6 +15,7 @@ def oncogene_scatter_plot_multiple(patients_ids):
         title="Change of the oncogene level for the selected patients",
         xaxis_title="Date",
         yaxis_title="Oncogene level")
+    fig.update_yaxes(type="log")
     return fig
 
 
