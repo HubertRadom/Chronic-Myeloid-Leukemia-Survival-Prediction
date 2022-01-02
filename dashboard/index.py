@@ -6,6 +6,7 @@ from dashboard.apps.patient_app import Homepage
 from dashboard.apps.patients_app import PatientsPage
 # from dashboard.apps.info_app import InfoPage
 from dashboard.apps.cluster_app import ClusterPage
+from dashboard.apps.classification_app import ClassificationPage
 from dashboard.app import app
 from dashboard.layouts.navbar import Navbar
 
