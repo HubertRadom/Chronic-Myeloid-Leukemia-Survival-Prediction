@@ -13,6 +13,11 @@ def get_patients_features():
     return pd.read_csv("../dashboard/data/Data_49.csv")
 
 
+# TODO NOT OPTIMAL SHOULD BE READ FROM JSON!!!!!
+def get_columns_name_of_patient_features():
+    return list(pd.read_csv("../dashboard/data/Data_49.csv").columns)[2:11]
+
+
 def get_number_of_patients():
     # fake data
     # with open(data_path) as f:
