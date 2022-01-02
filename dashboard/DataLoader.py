@@ -6,14 +6,26 @@ blood_data_path = "../dashboard/data/fake/fake_blood.csv"
 vocab_path = "../dashboard/data/vocab.csv"
 cml_path = "../dashboard/data/cml_pseudonimizowane.csv"
 cml_excel_path = "../dashboard/data/cml_pseudonimizowane_8-11-21.xlsx"
+patients_49_path = "../dashboard/data/Data_49.csv"
+
+
+def get_patients_features():
+    return pd.read_csv("../dashboard/data/Data_49.csv")
+
+
+# TODO NOT OPTIMAL SHOULD BE READ FROM JSON!!!!!
+def get_columns_name_of_patient_features():
+    return list(pd.read_csv("../dashboard/data/Data_49.csv").columns)[2:11]
+
 
 def get_number_of_patients():
     # fake data
-    #with open(data_path) as f:
+    # with open(data_path) as f:
     #    data = json.load(f)
 
     excel = pd.ExcelFile(cml_excel_path)
-    return len(excel.sheet_names)-1
+    return len(excel.sheet_names) - 1
+
 
 def get_days_levels_single_patient(patient_id):
     # fake data
@@ -23,7 +35,8 @@ def get_days_levels_single_patient(patient_id):
     # levels = data["Levels"][str(patient_id)]
 
     patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
-    return patient_info.iloc[:,-2], patient_info.iloc[:,-1]
+    return patient_info.iloc[:, -2], patient_info.iloc[:, -1]
+
 
 def get_ids_days_levels_multiple_patients(patients_id):
     # fake data
@@ -44,28 +57,31 @@ def get_ids_days_levels_multiple_patients(patients_id):
             if int(patient_id) > 0 and int(patient_id) <= N:
                 patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
                 ids.append(patient_id)
-                days.append(patient_info.iloc[:,-2])
-                levels.append(patient_info.iloc[:,-1])
+                days.append(patient_info.iloc[:, -2])
+                levels.append(patient_info.iloc[:, -1])
         except Exception as err:
             print(err)
     return ids, days, levels
+
 
 def get_labels():
     with open(data_path) as f:
         data = json.load(f)
     return [value for value in data["Label"].values()]
 
+
 blood_data = pd.read_csv(blood_data_path)
 blood_data.Date = pd.to_datetime(blood_data.Date)
 
 
 def get_blood_data_for_patient(patient_id):
-    #return blood_data[blood_data.PatientId == patient_id]
-    return blood_data[blood_data.PatientId == 0]#TODO change when we have more data
+    # return blood_data[blood_data.PatientId == patient_id]
+    return blood_data[blood_data.PatientId == 0]  # TODO change when we have more data
 
 
 def get_mean_test_results():
-    return blood_data.groupby(["PatientId", "TestName"])["TestResult"].mean().reset_index().groupby("TestName")["TestResult"].mean().reset_index()
+    return blood_data.groupby(["PatientId", "TestName"])["TestResult"].mean().reset_index().groupby("TestName")[
+        "TestResult"].mean().reset_index()
 
 
 def get_blood_test_single_patient(patient_id, test_name):
@@ -74,21 +90,27 @@ def get_blood_test_single_patient(patient_id, test_name):
 
 
 def get_all_test_names():
-    return  blood_data["TestName"].unique().tolist()
+    return blood_data["TestName"].unique().tolist()
+
 
 vocab = pd.read_csv(vocab_path)
+
 
 def get_vocab_description(column_name):
     return vocab[vocab['Nazwa kolumny w arkuszu'] == column_name]['Opis']
 
+
 def get_all_vocab_description():
     return pd.Series(vocab['Opis'].values, index=vocab['Nazwa kolumny w arkuszu']).to_dict()
+
 
 cml = pd.read_csv(cml_path, sep=';')
 cml_excel_patients = pd.read_excel(cml_excel_path, sheet_name="CML pseudonim")
 
+
 def get_cml():
     return cml_excel_patients
+
 
 def get_patient_info(patient_id):
     patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
