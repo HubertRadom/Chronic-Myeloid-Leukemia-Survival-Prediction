@@ -46,25 +46,18 @@ def get_data_for_table(how_many_columns_to_return):
 
 
 def get_number_of_patients():
-    # fake data
-    # with open(data_path) as f:
-    #    data = json.load(f)
-
-    excel = pd.ExcelFile(cml_excel_path)
-    return len(excel.sheet_names) - 1
+    df = load_patients_features()
+    return len(df)
 
 
 def get_days_levels_single_patient(patient_id):
-    # fake data
-    # with open(data_path) as f:
-    #     data = json.load(f)
-    # days = data["Days"][str(patient_id)]
-    # levels = data["Levels"][str(patient_id)]
-
-    patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
-    return patient_info.iloc[:, -2], patient_info.iloc[:, -1]
+    df = load_patients_oncogene()
+    return df.loc[df["Patient"] == patient_id, "Date"], df.loc[df["Patient"] == patient_id, "Oncogene"]
 
 
+def get_features_single_patient(patient_id):
+    df = load_patients_features()
+    return df.loc[df["Patient"] == patient_id]
 # def get_ids_days_levels_multiple_patients(patients_id):
 #     # fake data
 #     # with open(data_path) as f:
