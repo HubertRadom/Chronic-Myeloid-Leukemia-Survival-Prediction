@@ -1,12 +1,9 @@
-import dash_bootstrap_components as dbc
 from dash import html
+from dashboard.layouts.layout_app import about_layout
+
 
 def About():
     layout = html.Div([
-        dbc.Container(dbc.Card([
-            html.H1("About"),
-            html.Center(dbc.Card(html.P("Description of our project"
-                                        )))
-        ]))
+        about_layout
     ])
     return layout

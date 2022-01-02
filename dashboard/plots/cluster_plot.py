@@ -25,7 +25,7 @@ def cluster_plot(how_many_clusters, which_to_show, which_to_cluster):
     # print("IN cluster plot")
 
     # Getting data
-    data = get_patients_features()
+    data = load_patients_features()
 
     # Selecting columns that make sense
     columns = list(data.columns)
