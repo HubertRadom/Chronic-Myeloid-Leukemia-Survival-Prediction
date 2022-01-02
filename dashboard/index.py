@@ -34,6 +34,8 @@ def display_page(pathname):
         return ClusterPage()
     # elif pathname == "/info":
     #     return InfoPage()
+    elif pathname == "/classification":
+        return ClassificationPage()
     else:
         return Homepage()
 

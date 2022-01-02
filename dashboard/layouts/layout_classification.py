@@ -4,54 +4,71 @@ from dash import html
 
 from dashboard.DataLoader import get_columns_name_of_patient_features
 
-columns_names = get_columns_name_of_patient_features()
-how_many_clusters = dbc.Select(
-    id="how_many_clusters",
-    options=[{'label': "Number of clusters: " + str(x), "value": x} for x in range(1, 4)],
-    value=3
-)
-print('no siema')
-print(how_many_clusters, how_many_clusters.value)
-which_to_show = dcc.Dropdown(
-    id="which_to_show",
-    options=[{'label': column_name+str(how_many_clusters.value), 'value': column_name} for column_name in columns_names],
-    value=columns_names[::3],
-    multi=True
-)
-which_to_cluster = dcc.Dropdown(
-    id="which_to_cluster",
-    options=[{'label': column_name, 'value': column_name} for column_name in columns_names],
-    value=columns_names,
-    multi=True
-)
+patient_label = dbc.Card([
+
+    html.H2([
+        dbc.Badge("Predicted Label", color="primary", className="me-1 w-100"),
+        html.P("Not given", className="text-center", id= "classification_label")
+    ]),
+
+])
+
+input_style = {'width':'10%', 'textAlign':'center'}
 
 clusters = dbc.Container(
-    [how_many_clusters,
-     which_to_show,
-     which_to_cluster,
+    [html.Center(html.H2("Classification of new patient")),
     dbc.Container([
-     html.Div([
-        html.H5("Age"),
-        dbc.Input(id="days_to_predict", value="60", style={'width':'60px'}),
-     ], style={'backgroundColor':'red', 'width':'60px', 'textAlign':'center'}),
-     html.Div([
-         html.H5("Elo"),
-         dbc.Input(id="days_to_predict", value="60", style={'width': '60px'}),
-     ], style={'backgroundColor': 'green', 'width': '60px'}),
-    ], style={'display':'flex'}),
-     #dbc.Input(id="days_to_predict", value="60", placeholder="age"),
-     #dbc.Input(id='range', type='range', min=2, max=10, step=1, tooltip={"placement": "bottom", "always_visible": True}),
+         html.Div([
+            html.H6("Age"),
+            dbc.Input(id="age", value="30"),
+         ], style=input_style),
+         html.Div([
+             html.H6("Spleen"),
+             dbc.Input(id="spleen", value="1"),
+         ], style=input_style),
+        html.Div([
+            html.H6("Plt"),
+            dbc.Input(id="plt", value="255"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Baso"),
+            dbc.Input(id="baso", value="17"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Blast"),
+            dbc.Input(id="blast", value="2"),
+        ], style=input_style),
+        html.Div([
+            html.H6("WBC"),
+            dbc.Input(id="wbc", value="98.6"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Ph diag"),
+            dbc.Input(id="phdiag", value="100"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Oncogene 1"),
+            dbc.Input(id="oncogene1", value="12.94"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Oncogene 2"),
+            dbc.Input(id="oncogene2", value="2.27"),
+        ], style=input_style),
+        html.Div([
+            html.H6("Day 2"),
+            dbc.Input(id="day2", value="43"),
+        ], style=input_style),
+    ], style={'display':'flex','marginBottom':'15px'}),
+     html.Center(html.H6("How many days predict:")),
      dcc.Slider(
-         id='my-slider',
+         id='daysPredict',
          min=0,
          max=180,
          step=1,
          value=30,
          tooltip={"placement": "bottom", "always_visible": True},
      ),
-     dbc.Card(
-         html.Center(html.H2("Clusters"))
-     ), dbc.Row([
-        dcc.Graph(id="cluster_plot")
+    dbc.Row([
+        dcc.Graph(id="classification_plot")
     ])]
 )
