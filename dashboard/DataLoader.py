@@ -18,6 +18,18 @@ def get_columns_name_of_patient_features():
     return list(pd.read_csv("../dashboard/data/Data_49.csv").columns)[2:11]
 
 
+def load_patients_oncogene():
+    return pd.read_csv("../dashboard/data/Oncogene_levels_49.csv")
+
+
+def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
+    df = load_patients_oncogene()
+    patients = []
+    for patient_id in patients_ids:
+        patients.append(df.loc[df['Patient'] == patient_id])
+    return patients
+
+
 def get_number_of_patients():
     # fake data
     # with open(data_path) as f:
@@ -38,30 +50,30 @@ def get_days_levels_single_patient(patient_id):
     return patient_info.iloc[:, -2], patient_info.iloc[:, -1]
 
 
-def get_ids_days_levels_multiple_patients(patients_id):
-    # fake data
-    # with open(data_path) as f:
-    #     data = json.load(f)
-    ids = []
-    days = []
-    levels = []
-    # for patient_id in patients_id:
-    #     if str(patient_id) in data["Days"]:
-    #         ids.append(patient_id)
-    #         days.append(data["Days"][str(patient_id)])
-    #         levels.append(data["Levels"][str(patient_id)])
-
-    N = get_number_of_patients()
-    for patient_id in patients_id:
-        try:
-            if int(patient_id) > 0 and int(patient_id) <= N:
-                patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
-                ids.append(patient_id)
-                days.append(patient_info.iloc[:, -2])
-                levels.append(patient_info.iloc[:, -1])
-        except Exception as err:
-            print(err)
-    return ids, days, levels
+# def get_ids_days_levels_multiple_patients(patients_id):
+#     # fake data
+#     # with open(data_path) as f:
+#     #     data = json.load(f)
+#     ids = []
+#     days = []
+#     levels = []
+#     # for patient_id in patients_id:
+#     #     if str(patient_id) in data["Days"]:
+#     #         ids.append(patient_id)
+#     #         days.append(data["Days"][str(patient_id)])
+#     #         levels.append(data["Levels"][str(patient_id)])
+#
+#     N = get_number_of_patients()
+#     for patient_id in patients_id:
+#         try:
+#             if int(patient_id) > 0 and int(patient_id) <= N:
+#                 patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
+#                 ids.append(patient_id)
+#                 days.append(patient_info.iloc[:, -2])
+#                 levels.append(patient_info.iloc[:, -1])
+#         except Exception as err:
+#             print(err)
+#     return ids, days, levels
 
 
 def get_labels():
