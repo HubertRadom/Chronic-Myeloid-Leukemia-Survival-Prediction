@@ -1,5 +1,6 @@
 import json
 import pandas as pd
+from joblib import load
 
 data_path = "../dashboard/data/fake/fake_data.json"
 blood_data_path = "../dashboard/data/fake/fake_blood.csv"
@@ -7,6 +8,7 @@ vocab_path = "../dashboard/data/vocab.csv"
 cml_path = "../dashboard/data/cml_pseudonimizowane.csv"
 cml_excel_path = "../dashboard/data/cml_pseudonimizowane_8-11-21.xlsx"
 patients_49_path = "../dashboard/data/Data_49.csv"
+model_path = "../models/first-tree.joblib"
 
 
 def load_patients_features():
@@ -141,3 +143,7 @@ def get_patient_info(patient_id):
     patient_info = pd.read_excel(cml_excel_path, sheet_name=str(patient_id))
     # don't return last two columns that is oncogene level measure and date of measure
     return patient_info.iloc[:, :-2]
+
+def load_model():
+    model = load(model_path)
+    return model
