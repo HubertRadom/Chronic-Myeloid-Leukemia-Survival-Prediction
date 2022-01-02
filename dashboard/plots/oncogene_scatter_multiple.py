@@ -13,7 +13,6 @@ def oncogene_scatter_plot_multiple(patients_ids):
     fig.update_traces(mode="markers+lines")
     # Add very cool range slider
     fig.update_xaxes(rangeslider_visible=True)
-    fig.update_yaxes(type="log")
     fig.update_layout(
         title="Change of the oncogene level for the selected patients",
         xaxis_title="Date",
