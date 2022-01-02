@@ -11,11 +11,22 @@ which_patients_to_choose = dcc.Dropdown(
 
 patients = dbc.Container(
     [
+        html.Center(html.H6("Which patients should be included in the chart")),
         which_patients_to_choose,
         dbc.Row(
             dbc.Col([
                 dcc.Graph(id="oncogene_scatter_plot_multiple"),
             ], md=12)
+        ),
+        html.Br(),
+        # html.Center(html.H2("Labels count")),
+        dbc.Row(
+            dbc.Col([
+                dcc.Graph(id="labels_count_histogram"),
+                # dbc.Input(id="list_of_patients", value="0,1,2"),
+            ], md=12)
         )
+
     ]
 )
+

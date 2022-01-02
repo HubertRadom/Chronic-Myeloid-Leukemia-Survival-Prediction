@@ -13,7 +13,6 @@ def Navbar():
                         dbc.Nav(
                             [dbc.NavItem(dbc.NavLink("Patient", href="/home")),
                              dbc.NavItem(dbc.NavLink("Patients", href="/patients")),
-                             dbc.NavItem(dbc.NavLink("Labels", href="/labels")),
                              dbc.NavItem(dbc.NavLink("Clusters", href="/clusters")),
                              dbc.NavItem(dbc.NavLink("Info", href="/info")),
                              dbc.NavItem(dbc.NavLink("About", href="/about"))],

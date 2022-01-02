@@ -9,7 +9,7 @@ cml_excel_path = "../dashboard/data/cml_pseudonimizowane_8-11-21.xlsx"
 patients_49_path = "../dashboard/data/Data_49.csv"
 
 
-def get_patients_features():
+def load_patients_features():
     return pd.read_csv("../dashboard/data/Data_49.csv")
 
 
@@ -20,6 +20,11 @@ def get_columns_name_of_patient_features():
 
 def load_patients_oncogene():
     return pd.read_csv("../dashboard/data/Oncogene_levels_49.csv")
+
+
+def get_number_of_categories_of_survival():
+    df = load_patients_features()
+    return df.groupby(["response"]).count()["Patient"]
 
 
 def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):

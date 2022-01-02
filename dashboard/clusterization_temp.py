@@ -23,7 +23,7 @@ def clean_ph_diag(ph_diag):
 
 if __name__ == '__main__':
     # Getting data
-    data = get_patients_features()
+    data = load_patients_features()
 
     # Selecting columns that make sense
     columns = list(data.columns)
