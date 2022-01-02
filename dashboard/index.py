@@ -8,6 +8,7 @@ from dashboard.apps.patients_app import PatientsPage
 from dashboard.apps.labels_app import LabelsPage
 from dashboard.apps.info_app import InfoPage
 from dashboard.apps.cluster_app import ClusterPage
+from dashboard.apps.classification_app import ClassificationPage
 from dashboard.app import app
 from dashboard.layouts.navbar import Navbar
 
@@ -40,6 +41,8 @@ def display_page(pathname):
         return ClusterPage()
     elif pathname == "/info":
         return InfoPage()
+    elif pathname == "/classification":
+        return ClassificationPage()
     else:
         return Homepage()
 
