@@ -31,12 +31,12 @@ def get_number_of_categories_of_survival():
 
 def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
     oncogene_data = load_patients_oncogene()
+    oncogene_data.sort_values("Date", inplace=True)
     oncogene_data["Date"] = pd.to_datetime(oncogene_data["Date"])
     min_date = pd.DataFrame(oncogene_data.groupby("Patient")["Date"].min())
     oncogene_days = pd.merge(oncogene_data, min_date, how='inner', on="Patient", suffixes=("", "_min"))
     oncogene_days["Days"] = (oncogene_days["Date"] - oncogene_days["Date_min"]).dt.days
     oncogene_days.drop(columns=["Date", "Date_min"], inplace=True)
-    oncogene_days["Oncogene"]
     patients = []
     for patient_id in patients_ids:
         patients.append(oncogene_days.loc[oncogene_days['Patient'] == patient_id])
@@ -58,6 +58,13 @@ def get_number_of_patients():
 
 def get_days_levels_single_patient(patient_id):
     df = load_patients_oncogene()
+    df.sort_values("Date", inplace=True)
+    #Uncomment if we want Days instead of date
+    # df["Date"] = pd.to_datetime(df["Date"])
+    # min_date = pd.DataFrame(df.groupby("Patient")["Date"].min())
+    # df_days = pd.merge(df, min_date, how='inner', on="Patient", suffixes=("", "_min"))
+    # df_days["Days"] = (df_days["Date"] - df_days["Date_min"]).dt.days
+    # df_days.drop(columns=["Date", "Date_min"], inplace=True)
     return df.loc[df["Patient"] == patient_id, "Date"], df.loc[df["Patient"] == patient_id, "Oncogene"]
 
 

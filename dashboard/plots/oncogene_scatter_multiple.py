@@ -14,7 +14,7 @@ def oncogene_scatter_plot_multiple(patients_ids):
     fig.update_xaxes(rangeslider_visible=True)
     fig.update_layout(
         title="Change of the oncogene level for the selected patients",
-        xaxis_title="Date",
+        xaxis_title="Days",
         yaxis_title="Oncogene level")
     ticktext= [0, 0.001, 0.01, 0.1, 1, 10, 100]
     tickvals = [0.0001 + i for i in ticktext]
