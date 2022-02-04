@@ -36,7 +36,7 @@ def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
     oncogene_days = pd.merge(oncogene_data, min_date, how='inner', on="Patient", suffixes=("", "_min"))
     oncogene_days["Days"] = (oncogene_days["Date"] - oncogene_days["Date_min"]).dt.days
     oncogene_days.drop(columns=["Date", "Date_min"], inplace=True)
-    oncogene_days["Oncogene"]+=0.0001
+    oncogene_days["Oncogene"]
     patients = []
     for patient_id in patients_ids:
         patients.append(oncogene_days.loc[oncogene_days['Patient'] == patient_id])

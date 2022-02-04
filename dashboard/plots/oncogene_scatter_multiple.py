@@ -4,8 +4,9 @@ from dashboard.DataLoader import get_oncogene_levels_of_specified_patients
 
 def oncogene_scatter_plot_multiple(patients_ids):
     patients = get_oncogene_levels_of_specified_patients(patients_ids)
-    fig = go.Figure()
+    fig = go.Figure(layout_yaxis_range=[-4.2,2.2])
     for patient, patient_id in zip(patients, patients_ids):
+        patient["Oncogene"]+=0.0001
         fig.add_scatter(x=patient["Days"], y=patient["Oncogene"], name=f"Patient {patient_id}")
 
     fig.update_traces(mode="markers+lines")
@@ -15,7 +16,9 @@ def oncogene_scatter_plot_multiple(patients_ids):
         title="Change of the oncogene level for the selected patients",
         xaxis_title="Date",
         yaxis_title="Oncogene level")
-    fig.update_yaxes(type="log")
+    ticktext= [0, 0.001, 0.01, 0.1, 1, 10, 100]
+    tickvals = [0.0001 + i for i in ticktext]
+    fig.update_yaxes(type="log", tickvals = tickvals, ticktext = ticktext)
     return fig
 
 
