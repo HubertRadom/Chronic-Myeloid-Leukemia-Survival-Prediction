@@ -11,6 +11,17 @@ patients_49_path = "../dashboard/data/Data_49.csv"
 model_path = "../models/first-tree.joblib"
 
 
+def load_new_labels():
+    with open("../dashboard/data/new_labels.json", "r") as outfile:
+        new_labels = json.load(outfile)
+    return new_labels
+
+
+def save_new_labels(data):
+    with open("../dashboard/data/new_labels.json", "w+") as outfile:
+        json.dump(data, outfile)
+
+
 def load_patients_features():
     return pd.read_csv("../dashboard/data/General_Information_101.csv")
 
@@ -42,13 +53,11 @@ def get_oncogene_levels_of_specified_patients(patients_ids=[1, 2, 3]):
         patients.append(oncogene_days.loc[oncogene_days['Patient'] == patient_id])
     return patients
 
+
 def get_data_for_table(how_many_columns_to_return):
     df = load_patients_features()
     columns = list(df.columns)
     return df[columns[:how_many_columns_to_return]]
-
-
-
 
 
 def get_number_of_patients():
@@ -59,7 +68,7 @@ def get_number_of_patients():
 def get_days_levels_single_patient(patient_id):
     df = load_patients_oncogene()
     df.sort_values("Date", inplace=True)
-    #Uncomment if we want Days instead of date
+    # Uncomment if we want Days instead of date
     # df["Date"] = pd.to_datetime(df["Date"])
     # min_date = pd.DataFrame(df.groupby("Patient")["Date"].min())
     # df_days = pd.merge(df, min_date, how='inner', on="Patient", suffixes=("", "_min"))
@@ -71,6 +80,8 @@ def get_days_levels_single_patient(patient_id):
 def get_features_single_patient(patient_id):
     df = load_patients_features()
     return df.loc[df["Patient"] == patient_id]
+
+
 # def get_ids_days_levels_multiple_patients(patients_id):
 #     # fake data
 #     # with open(data_path) as f:
@@ -97,10 +108,10 @@ def get_features_single_patient(patient_id):
 #     return ids, days, levels
 
 
-def get_labels():
-    with open(data_path) as f:
-        data = json.load(f)
-    return [value for value in data["Label"].values()]
+# def get_labels():
+#     with open(data_path) as f:
+#         data = json.load(f)
+#     return [value for value in data["Label"].values()]
 
 
 blood_data = pd.read_csv(blood_data_path)
@@ -150,16 +161,17 @@ def get_patient_info(patient_id):
     # don't return last two columns that is oncogene level measure and date of measure
     return patient_info.iloc[:, :-2]
 
+
 COLUMNS_FOR_MODEL = [
- 'Plt [10^9/L]',
- 'Baso',
- 'Blast',
- 'spleen',
- 'WBC',
- 'Oncogene_2',
- 'Oncogene_1',
- 'age when diagnosed',
- 'Ph diag']
+    'Plt [10^9/L]',
+    'Baso',
+    'Blast',
+    'spleen',
+    'WBC',
+    'Oncogene_2',
+    'Oncogene_1',
+    'age when diagnosed',
+    'Ph diag']
 
 
 def load_model():
@@ -169,6 +181,5 @@ def load_model():
 
 def get_data_for_model(patient_id):
     df = pd.read_csv("../dashboard/data/for_model.csv")
-    print(df)
+    # print(df)
     return df.loc[df['Patient'] == patient_id, COLUMNS_FOR_MODEL]
-

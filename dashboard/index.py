@@ -12,7 +12,7 @@ from dashboard.layouts.navbar import Navbar
 
 
 # app = dash.Dash(__name__, external_stylesheets=[dbc.themes.UNITED, dbc.themes.BOOTSTRAP])
-# app.config.suppress_callback_exceptions = True
+app.config.suppress_callback_exceptions = True
 
 app.layout = html.Div([
     Navbar(),
