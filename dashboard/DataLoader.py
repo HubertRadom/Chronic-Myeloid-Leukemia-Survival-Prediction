@@ -12,16 +12,16 @@ model_path = "../models/first-tree.joblib"
 
 
 def load_patients_features():
-    return pd.read_csv("../dashboard/data/Data_49.csv")
+    return pd.read_csv("../dashboard/data/General_Information_101.csv")
 
 
 # TODO NOT OPTIMAL SHOULD BE READ FROM JSON!!!!!
 def get_columns_name_of_patient_features():
-    return list(pd.read_csv("../dashboard/data/Data_49.csv").columns)[2:11]
+    return list(pd.read_csv("../dashboard/data/General_Information_101.csv").columns)[2:11]
 
 
 def load_patients_oncogene():
-    return pd.read_csv("../dashboard/data/Oncogene_levels_49.csv")
+    return pd.read_csv("../dashboard/data/Oncogene_Level_101.csv")
 
 
 def get_number_of_categories_of_survival():
@@ -169,5 +169,6 @@ def load_model():
 
 def get_data_for_model(patient_id):
     df = pd.read_csv("../dashboard/data/for_model.csv")
+    print(df)
     return df.loc[df['Patient'] == patient_id, COLUMNS_FOR_MODEL]
 
